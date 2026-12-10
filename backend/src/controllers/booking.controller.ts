@@ -1,14 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import * as bookingService from "../services/booking.service";
-import { AppError } from "../lib/AppError";
-
-function parseIdParam(rawId: string, label: string): number {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError(`Invalid ${label} ID`, 400);
-  }
-  return id;
-}
+import { parseIdParam } from "../lib/validation";
 
 export async function bookTickets(
   req: Request,

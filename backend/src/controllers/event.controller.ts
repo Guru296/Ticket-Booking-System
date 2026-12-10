@@ -1,14 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import * as eventService from "../services/event.service";
-import { AppError } from "../lib/AppError";
-
-function parseIdParam(rawId: string): number {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid event ID", 400);
-  }
-  return id;
-}
+import { parseIdParam } from "../lib/validation";
 
 export async function createEvent(
   req: Request,
@@ -57,7 +49,7 @@ export async function updateEvent(
   next: NextFunction
 ): Promise<void> {
   try {
-    const id = parseIdParam(String(req.params.id));
+    const id = parseIdParam(req.params.id, "event");
     const event = await eventService.updateEvent(id, req.body);
     res.status(200).json(event);
   } catch (err) {
@@ -71,7 +63,7 @@ export async function deleteEvent(
   next: NextFunction
 ): Promise<void> {
   try {
-    const id = parseIdParam(String(req.params.id));
+    const id = parseIdParam(req.params.id, "event");
     const result = await eventService.deleteEvent(id);
     res.status(200).json(result);
   } catch (err) {

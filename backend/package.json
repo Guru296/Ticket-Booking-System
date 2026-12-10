@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "test": "NODE_ENV=test jest --runInBand"
+    "seed": "tsx prisma/seed.ts",
+    "test": "NODE_ENV=test jest --runInBand",
+    "test:coverage": "NODE_ENV=test jest --runInBand --coverage"
   },
   "keywords": [],
   "author": "",
