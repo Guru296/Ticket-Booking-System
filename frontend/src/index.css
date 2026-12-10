@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    color: #0d253d;
+    background-color: #ffffff;
+  }
+
+  body {
+    font-weight: 300;
+    line-height: 1.4;
+    font-feature-settings: "ss01";
+    color: #0d253d;
+    background-color: #ffffff;
+  }
+}
+
+.tnum {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.display-hero {
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.display-section {
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.shadow-level-1 {
+  box-shadow: 0 1px 3px rgba(0, 55, 112, 0.08);
+}
+
+.shadow-level-2 {
+  box-shadow: 0 8px 24px rgba(0, 55, 112, 0.08), 0 2px 6px rgba(0, 55, 112, 0.04);
+}

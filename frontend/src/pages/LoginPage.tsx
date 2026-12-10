@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { LogIn, Ticket } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { GradientMeshHero } from "../components/GradientMeshHero";
+import { Button } from "../components/Button";
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -26,76 +28,87 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col justify-center px-4 py-12">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600/20 text-indigo-400">
-            <Ticket className="h-6 w-6" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-white">Welcome back</h1>
-            <p className="text-sm text-slate-400">Sign in to book upcoming events</p>
+    <GradientMeshHero>
+      <div className="mx-auto grid max-w-4xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <span className="inline-block rounded-full bg-[#b9b9f9]/45 px-2.5 py-1 text-[10px] font-normal uppercase tracking-[0.06em] text-[#4434d4]">
+            Live Ticketing
+          </span>
+          <h1 className="display-hero mt-4 text-[36px] text-[#0d253d] sm:text-[48px]">
+            Reserve seats for unforgettable experiences.
+          </h1>
+          <p className="mt-4 text-[16px] text-[#273951]">
+            Browse upcoming concerts, conferences, sports, and theatre with real-time seat availability.
+          </p>
+
+          <div className="mt-6 rounded-[12px] border border-[#e3e8ee] bg-[#f5e9d4]/80 p-4 text-[13px] text-[#0d253d]">
+            <p className="font-normal text-[#9b6829] uppercase tracking-[0.05em] text-[10px]">
+              Seeded Demo Accounts
+            </p>
+            <p className="tnum mt-1.5">User: user@eventbook.com / User@123</p>
+            <p className="tnum mt-0.5">Admin: admin@eventbook.com / Admin@123</p>
           </div>
         </div>
 
-        {error && (
-          <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
-            {error}
+        <div className="lg:col-span-6">
+          <div className="rounded-[12px] border border-[#e3e8ee] bg-white p-8 shadow-level-2">
+            <h2 className="text-[26px] font-light tracking-[-0.26px] text-[#0d253d]">
+              Sign in to EventPulse
+            </h2>
+            <p className="mt-1 text-[14px] text-[#64748d]">
+              Enter your credentials to access events and bookings.
+            </p>
+
+            {error && (
+              <div className="mt-4 rounded-[8px] border border-[#ea2261]/30 bg-[#ea2261]/10 px-4 py-3 text-[13px] text-[#ea2261]">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <div>
+                <label className="mb-1.5 block text-[13px] font-normal text-[#273951]">
+                  Email address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="min-h-[40px] w-full rounded-[6px] border border-[#a8c3de] bg-white px-3 py-2 text-[15px] text-[#0d253d] placeholder-[#64748d]/70 focus:border-[#533afd] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-[13px] font-normal text-[#273951]">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="min-h-[40px] w-full rounded-[6px] border border-[#a8c3de] bg-white px-3 py-2 text-[15px] text-[#0d253d] placeholder-[#64748d]/70 focus:border-[#533afd] focus:outline-none"
+                />
+              </div>
+
+              <Button type="submit" disabled={loading} className="w-full">
+                {loading ? "Signing in..." : "Sign in"}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </form>
+
+            <p className="mt-6 text-center text-[14px] text-[#64748d]">
+              New to EventPulse?{" "}
+              <Link to="/register" className="text-[#533afd] hover:text-[#4434d4]">
+                Create an account
+              </Link>
+            </p>
           </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-slate-300">
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-slate-300">
-              Password
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
-          >
-            <LogIn className="h-4 w-4" />
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-400">
-          Don&apos;t have an account?{" "}
-          <Link to="/register" className="font-medium text-indigo-400 hover:text-indigo-300">
-            Create one
-          </Link>
-        </p>
-
-        <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-400">
-          <p className="mb-1 font-semibold text-slate-300">Seeded Accounts (after npm run seed):</p>
-          <p>User: user@eventbook.com / User@123</p>
-          <p>Admin: admin@eventbook.com / Admin@123</p>
         </div>
       </div>
-    </div>
+    </GradientMeshHero>
   );
 }
