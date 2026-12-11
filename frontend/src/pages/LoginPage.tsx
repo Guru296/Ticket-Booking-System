@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { GradientMeshHero } from "../components/GradientMeshHero";
@@ -9,6 +9,8 @@ import { PasswordInput } from "../components/PasswordInput";
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMessage = (location.state as { message?: string } | null)?.message;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +61,12 @@ export function LoginPage() {
             <p className="mt-1 text-[14px] text-[#64748d]">
               Enter your credentials to access events and bookings.
             </p>
+
+            {successMessage && (
+              <div className="mt-4 rounded-[8px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] text-emerald-800">
+                {successMessage}
+              </div>
+            )}
 
             {error && (
               <div className="mt-4 rounded-[8px] border border-[#ea2261]/30 bg-[#ea2261]/10 px-4 py-3 text-[13px] text-[#ea2261]">

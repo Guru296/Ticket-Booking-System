@@ -26,7 +26,9 @@ export function RegisterPage() {
     setLoading(true);
     try {
       await register(name, email, password);
-      navigate("/");
+      navigate("/login", {
+        state: { message: "Account created successfully. Please sign in." },
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
     } finally {

@@ -43,8 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const register = async (name: string, email: string, password: string) => {
-    const data = await authApi.register({ name, email, password });
-    persistAuth(data.token, data.user);
+    await authApi.register({ name, email, password });
   };
 
   const logout = () => {
