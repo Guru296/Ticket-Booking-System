@@ -135,6 +135,8 @@ export async function requestPasswordReset(emailInput?: string) {
     const otpHash = await bcrypt.hash(otp, SALT_ROUNDS);
     const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
 
+    await sendResetOtpEmail(email, otp);
+
     await prisma.passwordResetOtp.create({
       data: {
         userId: user.id,
@@ -142,8 +144,6 @@ export async function requestPasswordReset(emailInput?: string) {
         expiresAt,
       },
     });
-
-    await sendResetOtpEmail(email, otp);
   }
 
   return {
