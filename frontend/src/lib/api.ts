@@ -47,24 +47,6 @@ export const authApi = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
-
-  forgotPassword: (email: string) =>
-    request<{ message: string }>("/auth/forgot-password", {
-      method: "POST",
-      body: JSON.stringify({ email }),
-    }),
-
-  verifyOtp: (payload: { email: string; otp: string }) =>
-    request<{ message: string }>("/auth/verify-otp", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
-
-  resetPassword: (payload: { email: string; otp: string; newPassword: string }) =>
-    request<{ message: string }>("/auth/reset-password", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
 };
 
 export const eventsApi = {
