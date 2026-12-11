@@ -95,13 +95,20 @@ npm run test:coverage
 
 ## Screenshots
 
-> Add your screenshots to `screenshots/` and verify the filenames below match:
+### Login & Gradient Mesh
+![Login Page](screenshots/login.png)
 
-- **Login & Gradient Mesh**: `screenshots/login.png`
-- **Events Discovery & Filters**: `screenshots/events.png`
-- **Ticket Booking Modal**: `screenshots/booking-modal.png`
-- **My Bookings & Partial Cancellation**: `screenshots/my-bookings.png`
-- **Admin Event Management**: `screenshots/admin.png`
+### Events Discovery & Search Filters
+![Events Dashboard](screenshots/events.png)
+
+### Ticket Booking Modal
+![Booking Modal](screenshots/booking-modal.png)
+
+### My Bookings & Partial Cancellation
+![My Bookings](screenshots/my-bookings.png)
+
+### Admin Event Management
+![Admin Console](screenshots/admin.png)
 
 ---
 
