@@ -24,14 +24,14 @@ describe("Bookings & Add-Seats API", () => {
     const userRes = await request(app).post("/api/auth/register").send({
       name: "User One",
       email: "user1@example.com",
-      password: "password123",
+      password: "Password@123",
     });
     userToken = userRes.body.token;
 
     const otherRes = await request(app).post("/api/auth/register").send({
       name: "User Two",
       email: "user2@example.com",
-      password: "password123",
+      password: "Password@123",
     });
     otherUserToken = otherRes.body.token;
 
@@ -300,6 +300,37 @@ describe("Bookings & Add-Seats API", () => {
 
       expect(res.status).toBe(400);
       expect(res.body.message).toBeDefined();
+    });
+
+    it("should allow partial cancellation of tickets and restore only cancelled seats", async () => {
+      const bookRes = await request(app)
+        .post(`/api/events/${upcomingEventId}/book`)
+        .set("Authorization", `Bearer ${userToken}`)
+        .send({ tickets: 5 });
+      const bookingId = bookRes.body.id;
+
+      // Cancel 3 out of 5 tickets
+      const partialRes = await request(app)
+        .post(`/api/bookings/${bookingId}/cancel`)
+        .set("Authorization", `Bearer ${userToken}`)
+        .send({ tickets: 3 });
+
+      expect(partialRes.status).toBe(200);
+      expect(partialRes.body.tickets).toBe(2);
+      expect(partialRes.body.totalPrice).toBe(100);
+      expect(partialRes.body.status).toBe("CONFIRMED");
+
+      const event = await prisma.event.findUnique({
+        where: { id: upcomingEventId },
+      });
+      expect(event?.availableSeats).toBe(8);
+
+      // Reject cancelling more tickets than remaining
+      const tooManyRes = await request(app)
+        .post(`/api/bookings/${bookingId}/cancel`)
+        .set("Authorization", `Bearer ${userToken}`)
+        .send({ tickets: 4 });
+      expect(tooManyRes.status).toBe(400);
     });
   });
 });

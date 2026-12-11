@@ -4,6 +4,7 @@ import { EventItem } from "../types";
 import { eventsApi } from "../lib/api";
 import { Button } from "../components/Button";
 import { StatusBadge } from "../components/StatusBadge";
+import { ConfirmModal } from "../components/ConfirmModal";
 
 interface EventFormState {
   eventCode: string;
@@ -31,10 +32,18 @@ function toLocalInputValue(iso: string): string {
   return new Date(date.getTime() - offset).toISOString().slice(0, 16);
 }
 
+function generateEventCode(category: string): string {
+  const prefix = category.slice(0, 3).toUpperCase() || "EVT";
+  const suffix = Math.floor(1000 + Math.random() * 9000);
+  return `EVT-${prefix}-${suffix}`;
+}
+
 export function AdminPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [form, setForm] = useState<EventFormState>(emptyForm);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [seatInputs, setSeatInputs] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -109,14 +118,19 @@ export function AdminPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleDelete = async (id: number) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
     setError(null);
+    setDeleting(true);
     try {
-      await eventsApi.remove(id);
+      await eventsApi.remove(deleteTarget.id);
+      setDeleteTarget(null);
       flashMessage("Event deleted.");
       await loadEvents();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -215,14 +229,27 @@ export function AdminPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <input
-              type="text"
-              required
-              placeholder="Event Code (e.g. EVT-001)"
-              value={form.eventCode}
-              onChange={(e) => setForm({ ...form, eventCode: e.target.value })}
-              className={inputClass}
-            />
+            <div className="flex gap-2">
+              <input
+                type="text"
+                required
+                placeholder="Event Code (e.g. EVT-001)"
+                value={form.eventCode}
+                onChange={(e) => setForm({ ...form, eventCode: e.target.value })}
+                className={`tnum ${inputClass}`}
+              />
+              <Button
+                type="button"
+                variant="subtle"
+                size="sm"
+                onClick={() =>
+                  setForm({ ...form, eventCode: generateEventCode(form.category) })
+                }
+                className="shrink-0"
+              >
+                Generate
+              </Button>
+            </div>
             <input
               type="text"
               required
@@ -368,7 +395,7 @@ export function AdminPage() {
                       type="button"
                       variant="danger"
                       size="sm"
-                      onClick={() => handleDelete(ev.id)}
+                      onClick={() => setDeleteTarget(ev)}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete
@@ -380,6 +407,25 @@ export function AdminPage() {
           )}
         </div>
       </div>
+
+      {deleteTarget && (
+        <ConfirmModal
+          eyebrow="Confirm Deletion"
+          title="Are you sure you want to delete this event?"
+          description={
+            <>
+              <span className="font-normal text-[#0d253d]">{deleteTarget.name}</span>{" "}
+              (<span className="tnum">{deleteTarget.eventCode}</span>) and its associated
+              bookings will be permanently removed.
+            </>
+          }
+          confirmLabel={deleting ? "Deleting..." : "Delete event"}
+          confirmIcon={<Trash2 className="h-4 w-4" />}
+          loading={deleting}
+          onCancel={() => setDeleteTarget(null)}
+          onConfirm={confirmDelete}
+        />
+      )}
     </div>
   );
 }

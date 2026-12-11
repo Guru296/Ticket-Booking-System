@@ -56,7 +56,8 @@ export async function cancelBooking(
     const bookingId = parseIdParam(String(req.params.id), "booking");
     const booking = await bookingService.cancelBooking(
       req.user!.userId,
-      bookingId
+      bookingId,
+      req.body?.tickets
     );
     res.status(200).json(booking);
   } catch (err) {

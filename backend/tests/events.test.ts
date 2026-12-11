@@ -22,7 +22,7 @@ describe("Events API", () => {
     const userRes = await request(app).post("/api/auth/register").send({
       name: "Regular User",
       email: "user@example.com",
-      password: "password123",
+      password: "Password@123",
     });
     userToken = userRes.body.token;
 

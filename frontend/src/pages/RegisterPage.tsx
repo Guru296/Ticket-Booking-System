@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { GradientMeshHero } from "../components/GradientMeshHero";
 import { Button } from "../components/Button";
+import { PasswordInput, getMissingPasswordRules } from "../components/PasswordInput";
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -16,6 +17,11 @@ export function RegisterPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const missing = getMissingPasswordRules(password);
+    if (missing.length > 0) {
+      setError(`Password is missing: ${missing.join(", ")}.`);
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
@@ -77,20 +83,12 @@ export function RegisterPage() {
               />
             </div>
 
-            <div>
-              <label className="mb-1.5 block text-[13px] font-normal text-[#273951]">
-                Password (min 6 characters)
-              </label>
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="min-h-[40px] w-full rounded-[6px] border border-[#a8c3de] bg-white px-3 py-2 text-[15px] text-[#0d253d] placeholder-[#64748d]/70 focus:border-[#533afd] focus:outline-none"
-              />
-            </div>
+            <PasswordInput
+              label="Password"
+              value={password}
+              onChange={setPassword}
+              showComplexity
+            />
 
             <Button type="submit" disabled={loading} className="w-full">
               {loading ? "Creating account..." : "Create account"}

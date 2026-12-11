@@ -1,13 +1,16 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { GradientMeshHero } from "../components/GradientMeshHero";
 import { Button } from "../components/Button";
+import { PasswordInput } from "../components/PasswordInput";
 
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMessage = (location.state as { message?: string } | null)?.message;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +62,12 @@ export function LoginPage() {
               Enter your credentials to access events and bookings.
             </p>
 
+            {successMessage && (
+              <div className="mt-4 rounded-[8px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] text-emerald-800">
+                {successMessage}
+              </div>
+            )}
+
             {error && (
               <div className="mt-4 rounded-[8px] border border-[#ea2261]/30 bg-[#ea2261]/10 px-4 py-3 text-[13px] text-[#ea2261]">
                 {error}
@@ -81,17 +90,19 @@ export function LoginPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-normal text-[#273951]">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
+                <PasswordInput
+                  label="Password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="min-h-[40px] w-full rounded-[6px] border border-[#a8c3de] bg-white px-3 py-2 text-[15px] text-[#0d253d] placeholder-[#64748d]/70 focus:border-[#533afd] focus:outline-none"
+                  onChange={setPassword}
                 />
+                <div className="mt-1.5 flex justify-end">
+                  <Link
+                    to="/forgot-password"
+                    className="text-[12px] text-[#533afd] hover:text-[#4434d4]"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
               </div>
 
               <Button type="submit" disabled={loading} className="w-full">
